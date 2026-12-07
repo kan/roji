@@ -9,15 +9,20 @@ name: tagpr-label
 # release.yml. Move them all in the pull request that runs git subtree pull
 # (CLAUDE.md, "リリース PR (tagpr)"). scripts/tagpr/verify-subtree.mjs checks
 # every line.
+#
+# pull_request, not pull_request_target: GitHub blocks pull_request_target in
+# public repositories by default since 2026-12-02 (every run ends in
+# startup_failure), and the shared workflow fails on any other event. Labels
+# added by a member start the run without approval (kan/tagpr-scripts#18).
 on:
-  pull_request_target:
+  pull_request:
     types: [labeled, unlabeled]
 
 permissions: {}
 
 jobs:
   rebuild:
-    uses: kan/tagpr-scripts/.github/workflows/tagpr-label.yml@f95892b128286dd1f84eea57f1e08a17e1f26eb3
+    uses: kan/tagpr-scripts/.github/workflows/tagpr-label.yml@be6095beb0c6fe918900c5e1d38f2309e0b94268
     permissions:
       actions: write        # start the tagpr workflow
       pull-requests: write  # mark the release pull request draft

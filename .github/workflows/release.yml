@@ -70,7 +70,7 @@ jobs:
   # as tagpr.yml (verify-subtree.mjs checks these lines too).
   build:
     needs: test
-    uses: kan/tagpr-scripts/.github/workflows/build-go.yml@f95892b128286dd1f84eea57f1e08a17e1f26eb3
+    uses: kan/tagpr-scripts/.github/workflows/build-go.yml@be6095beb0c6fe918900c5e1d38f2309e0b94268
     permissions:
       contents: read
       id-token: write           # Sigstore signing certificate for attestations
@@ -159,7 +159,7 @@ jobs:
   # attested them by then.
   release:
     needs: [build, docker]
-    uses: kan/tagpr-scripts/.github/workflows/release-go.yml@f95892b128286dd1f84eea57f1e08a17e1f26eb3
+    uses: kan/tagpr-scripts/.github/workflows/release-go.yml@be6095beb0c6fe918900c5e1d38f2309e0b94268
     permissions:
       contents: write  # Create and publish the release
     with:
