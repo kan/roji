@@ -7,7 +7,7 @@
 // repository root. The go line follows the root go.mod.
 module github.com/kan/roji/tools/release
 
-go 1.27.4
+go 1.27.5
 
 tool (
 	github.com/Songmu/gocredits/cmd/gocredits
