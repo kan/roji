@@ -7,7 +7,7 @@
 // root. The go line follows the root go.mod.
 module github.com/kan/roji/tools
 
-go 1.27.4
+go 1.27.5
 
 tool golang.org/x/vuln/cmd/govulncheck
 

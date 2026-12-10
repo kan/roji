@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Built with Go 1.27.5, which fixes two denial-of-service vulnerabilities in
+  `net/http/httputil.ReverseProxy`, the code roji uses to forward every request
+  to a backend, including requests that arrive through the tunnel: excessive
+  allocations from a crafted `Content-Type` or `Content-Disposition` header
+  with many unused RFC 2231 continuation parameters (CVE-2026-97048), and
+  excessive CPU use when a backend returns a very large number of trailers
+  (CVE-2026-97047). The release's other security fixes do not affect roji: it
+  does not send client requests through an HTTPS proxy (CVE-2026-97053), make
+  client requests to untrusted Unicode host names (CVE-2026-97044), or parse
+  multipart bodies (CVE-2026-97049), and the only request body it
+  decodes as JSON is the 4 KiB lease request, accepted only from this machine
+  (CVE-2026-97050). v1.6.3 was built with Go 1.27.4.
+
 ## [1.6.3] - 2026-12-01
 
 ### Changed
