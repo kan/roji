@@ -316,7 +316,7 @@ v1.6.0 で追加（#130）。`config.yaml` を dotfiles などで複数の機械
 | `/_api/config/reload` | 設定ファイル再読み込み（静的サイトとローカルプロキシを更新）。応答の `sites` に各サイトの結果が入る |
 | `/_api/leases` | `roji run` のルートの登録・更新（POST）と取り消し（DELETE）。CLI 専用 |
 
-## 実装済み機能（v0.1.0 → v1.5.0）
+## 実装済み機能（v0.1.0 → v1.6.0）
 
 ### コア機能
 - ネットワークベースの自動検出（Docker Events監視）
@@ -353,7 +353,7 @@ v1.6.0 で追加（#130）。`config.yaml` を dotfiles などで複数の機械
 - `roji doctor` コマンド（環境診断 + 自動修復）
 - `roji ca` コマンド（install/uninstall/export/status）
 - CA証明書のシステムインストール（macOS/Linux/Windows対応）
-- 設定の優先順位: CLI > 環境変数 > 設定ファイル > デフォルト
+- 設定の優先順位: CLI > 環境変数 > 機械ごとの設定（`local.yaml`）> 設定ファイル > デフォルト
 
 ### 運用強化 (v0.9.0)
 - `roji service` コマンド（install/uninstall/start/stop/restart/status）
@@ -694,21 +694,6 @@ v1.6.0 で追加（#130）。`config.yaml` を dotfiles などで複数の機械
 7. **PR** — ブランチを push して PR を作り、マージする（下の「ブランチと PR」）。
    push、PR の作成、マージはそれぞれユーザーの承認を得てから
 
-### ブランチと PR
-
-**変更はブランチを切って PR で入れる。main へ直接 push しない。** tagpr は前回の
-リリースから後にマージされた PR のラベルで次の版を決めるので、PR を通らない変更は
-版の判断から漏れる。ドキュメントだけの変更も同じ。
-
-- 通常の PR は squash でマージする（`gh pr merge <番号> --squash --delete-branch`）。
-  リリース PR と dependabot の PR も同じ
-- **`scripts/tagpr/` の subtree を含む PR（取り込みと `git subtree pull`）は
-  マージコミットで入れる**（`gh pr merge <番号> --merge --delete-branch`）。
-  squash すると、次の `git subtree pull` が前回の取り込みを見つけられず壊れる
-- 次の版を minor にするには、その PR に `enhancement` ラベルを付ける
-  （`.tagpr` の `minorLabels`）。付け忘れたら、リリース PR に `tagpr:minor` を
-  付ける（「リリース手順」）
-
 どちらのスキルも Claude が自分で実行する（ユーザーに実行を頼まない）。
 
 変更の規模で、通す手順を決める。
@@ -733,9 +718,24 @@ v1.6.0 で追加（#130）。`config.yaml` を dotfiles などで複数の機械
   反映する
 - dependabot PR のローカルマージなど、レビュー済み変更の取り込み
 
+### ブランチと PR
+
+**変更はブランチを切って PR で入れる。main へ直接 push しない。** tagpr は前回の
+リリースから後にマージされた PR のラベルで次の版を決めるので、PR を通らない変更は
+版の判断から漏れる。ドキュメントだけの変更も同じ。
+
+- 通常の PR は squash でマージする（`gh pr merge <番号> --squash --delete-branch`）。
+  リリース PR と dependabot の PR も同じ
+- **`scripts/tagpr/` の subtree を含む PR（取り込みと `git subtree pull`）は
+  マージコミットで入れる**（`gh pr merge <番号> --merge --delete-branch`）。
+  squash すると、次の `git subtree pull` が前回の取り込みを見つけられず壊れる
+- 次の版を minor にするには、その PR に `enhancement` ラベルを付ける
+  （`.tagpr` の `minorLabels`）。付け忘れたら、リリース PR に `tagpr:minor` を
+  付ける（「リリース手順」）
+
 ## リリース手順
 
-**リリースは tagpr のリリース PR をマージして始める**（v1.5.1 の次の版から）。
+**リリースは tagpr のリリース PR をマージして始める**。
 `CHANGELOG.md` の節の書き換え、`CREDITS` の再生成、タグはリリース PR と
 ワークフローが行う。**`Prepare for vX.Y.Z release` のコミットを手で作らない。
 タグも手で打たない**（打ち直すときと、プレリリースのときを除く。下の「やり直し」と「確認」）。
@@ -970,7 +970,7 @@ v1.6.0 で追加（#130）。`config.yaml` を dotfiles などで複数の機械
   ジョブが並べる。呼ぶ側にも付けると、同じ名前の group なら deadlock として止まり、
   別の名前でも待っている run を置き換える場所が 2 つに増える
 
-## ロードマップ（v0.7.0 → v1.5.0）
+## ロードマップ（v0.7.0 → v1.6.0）
 
 ### バージョン計画
 
@@ -986,6 +986,7 @@ v1.6.0 で追加（#130）。`config.yaml` を dotfiles などで複数の機械
 | **v1.3.0** | 配布 | install.sh のチェックサムと attestation の検証、`--version`、`roji credits` |
 | **v1.4.0** | ホスト上の dev サーバー | `proxy_sites`、`roji run`、`roji config reload`、宣言ルートのトンネル公開、ビルドと公開の分離 |
 | **v1.5.0** | `roji run` へのホスト名の受け渡し | `{host}` / `{url}`、`ROJI_HOST` / `ROJI_URL` |
+| **v1.6.0** | 機械ごとの設定 | `local.yaml`、`tunnel.routes`、`tunnel.name: auto` |
 
 ---
 
@@ -1243,8 +1244,8 @@ static_sites:
 - 「Reload Config」ボタンで設定ファイルを再読み込み（`/_api/config/reload`）
 - 静的サイトのindex状態を📋（有効）/🔒（無効）で表示
 
-**未実装（後続で検討）:**
-- `roji serve` コマンド（一時的なホスティング）
+**意図的に入れていないもの:**
+- `roji serve` コマンド（一時的なホスティング）。「roji run」の節と同じ判断
 
 #### BASIC認証 ✅
 
