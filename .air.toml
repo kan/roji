@@ -7,8 +7,8 @@ tmp_dir = "tmp"
 [build]
 # Build command
 cmd = "go build -o ./tmp/roji ./cmd/roji"
-# Binary to run
-bin = "./tmp/roji"
+# Binary to run (relative to root)
+entrypoint = ["./tmp/roji"]
 # Arguments to pass to the binary (empty - use environment variables from .env)
 args_bin = []
 # Watch these extensions

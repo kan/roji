@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Internal
+
+- Dependency updates: `github.com/moby/moby/api` 1.57.1,
+  `github.com/moby/moby/client` 0.6.4, and `golang.org/x/text` 0.45.0.
+
 ## [1.6.4] - 2026-12-10
 
 ### Security
