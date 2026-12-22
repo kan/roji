@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "prettier": "^3.10.3",
-    "vite": "^8.4.2"
+    "vite": "^8.4.4"
   },
   "engines": {
     "node": ">=24.13.0"
